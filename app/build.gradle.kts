@@ -25,10 +25,10 @@ android {
             keyPassword = "android"
         }
         create("release") {
-            storeFile = file("${rootDir}/debug.keystore")
-            storePassword = "android"
-            keyAlias = "androiddebugkey"
-            keyPassword = "android"
+            storeFile = file("${rootDir}/release.keystore")
+            storePassword = System.getenv("RELEASE_STORE_PASSWORD") ?: "wellnessrelease"
+            keyAlias = System.getenv("RELEASE_KEY_ALIAS") ?: "wellnessrelease"
+            keyPassword = System.getenv("RELEASE_KEY_PASSWORD") ?: "wellnessrelease"
         }
     }
 
